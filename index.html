@@ -1,106 +1,129 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Даниил Володин — Performance-маркетинг и спринты за 3–5 дней</title>
-<style>
-  :root { --bg: #0b0d12; --card: #131720; --border: #232936; --text: #f1f5f9; --muted: #94a3b8; --accent: #3b82f6; --accent-h: #2563eb; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
-  .wrap { max-width: 840px; margin: 0 auto; padding: 32px 20px 64px; }
-  .hero { display: grid; grid-template-columns: 1fr 160px; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 24px; }
-  .badge { display: inline-block; background: rgba(59,130,246,0.15); color: #60a5fa; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
-  h1 { font-size: 26px; line-height: 1.25; margin-bottom: 10px; }
-  .sub { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
-  .photo { width: 160px; height: 160px; border-radius: 14px; object-fit: cover; border: 2px solid var(--border); }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; transition: 0.2s; }
-  .btn-main { background: var(--accent); color: #fff; }
-  .btn-main:hover { background: var(--accent-h); }
-  .btn-sec { background: #1e2433; color: var(--text); border: 1px solid var(--border); }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
-  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-  .stat b { display: block; font-size: 22px; color: #60a5fa; margin-bottom: 4px; }
-  .stat span { font-size: 13px; color: var(--muted); }
-  h2 { font-size: 19px; margin: 28px 0 14px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-  .card h3 { font-size: 16px; margin-bottom: 8px; }
-  .card p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-  .price { font-size: 14px; font-weight: 700; color: #34d399; border-top: 1px solid var(--border); padding-top: 10px; }
-  .cta-box { background: linear-gradient(135deg, #131b2e, #161a24); border: 1px solid #2b3b5e; border-radius: 14px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-  @media (max-width: 720px) { .hero, .cta-box { grid-template-columns: 1fr; flex-direction: column; text-align: left; } .photo { width: 110px; height: 110px; order: -1; } .grid-4, .grid-3 { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 480px) { .grid-4, .grid-3 { grid-template-columns: 1fr; } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Даниил Володин — Performance Маркетинг и Трафик</title>
+  <style>
+    :root { --bg: #0b0d12; --card: #131720; --b: #232936; --t: #f1f5f9; --m: #94a3b8; --a: #3b82f6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--t); font-family: system-ui, sans-serif; line-height: 1.5; }
+    .w { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+    .hero { display: grid; grid-template-columns: 1fr 150px; gap: 24px; align-items: center; background: var(--card); border: 1px solid var(--b); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    .photo { width: 150px; height: 150px; border-radius: 14px; object-fit: cover; border: 2px solid var(--b); }
+    h1 { font-size: 25px; line-height: 1.25; margin: 8px 0; }
+    h2 { font-size: 19px; margin: 28px 0 12px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .c { background: var(--card); border: 1px solid var(--b); border-radius: 12px; padding: 16px; }
+    .c h3 { font-size: 15px; margin-bottom: 6px; }
+    .c p { font-size: 13px; color: var(--m); }
+    .stat b { display: block; font-size: 21px; color: #60a5fa; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 9px; font-size: 14px; font-weight: 600; text-decoration: none; margin-right: 8px; margin-top: 14px; }
+    .bm { background: var(--a); color: #fff; }
+    .bs { background: #1e2433; color: var(--t); border: 1px solid var(--b); }
+    .tag { display: inline-block; background: #1e2433; border: 1px solid var(--b); padding: 4px 10px; border-radius: 16px; font-size: 12px; margin: 3px; }
+    form { margin-top: 28px; display: grid; gap: 10px; background: var(--card); padding: 20px; border: 1px solid var(--b); border-radius: 12px; }
+    input, button { padding: 11px; border-radius: 8px; border: 1px solid var(--b); background: var(--bg); color: var(--t); font-size: 14px; }
+    button { background: var(--a); border: 0; font-weight: 600; cursor: pointer; }
+    @media (max-width: 700px) { .hero, .g4, .g3, .g2 { grid-template-columns: 1fr; } .photo { width: 110px; height: 110px; order: -1; } }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <div>
-      <div class="badge">Даниил Володин · Спринты 3–5 дней · Строго в переписке (без созвонов)</div>
-      <h1>Режу сливы бюджета и снижаю стоимость лида в 2–5 раз для B2B и SaaS</h1>
-      <p class="sub">4+ года в performance-маркетинге (бюджеты до 4 млн ₽). Делаю руками: Яндекс Директ, сквозная аналитика, автоворонки и парсеры/боты на Python.</p>
-      <div class="btns">
-        <a href="https://t.me" class="btn btn-main" target="_blank">Обсудить задачу в Telegram</a>
-        <a href="https://t.me" class="btn btn-sec" target="_blank">Асинхронный аудит за 24 ч</a>
+  <div class="w">
+    <div class="hero">
+      <div>
+        <span style="color:#60a5fa;font-size:13px;font-weight:600">Даниил Володин · Performance-маркетолог / Трафик-менеджер</span>
+        <h1>Снижаю стоимость лида в 2–5 раз для B2B, SaaS и Event</h1>
+        <p style="color:var(--m);font-size:14px">Строю системы лидогенерации, которые приносят прибыль, а не просто клики. Работаю руками: от настройки рекламы до сборки сайтов и ботов.</p>
+        <a href="#" class="btn bm">Обсудить задачу в Telegram</a>
+        <a href="#f" class="btn bs">Оставить заявку</a>
+      </div>
+      <img src="photo.jpg" alt="Даниил Володин" class="photo">
+    </div>
+
+    <h2>Результаты и кейсы</h2>
+    <div class="g4">
+      <div class="c stat"><b>×16</b><p>Рост продаж билетов при прежнем бюджете</p></div>
+      <div class="c stat"><b>×5</b><p>Снижение цены обращения за счёт новых связок</p></div>
+      <div class="c stat"><b>400 → 140 ₽</b><p>Снижение стоимости посетителя выставки</p></div>
+      <div class="c stat"><b>220 ₽</b><p>Цена целевого лида в B2B IT-сегменте</p></div>
+    </div>
+
+    <h2>Опыт работы</h2>
+    <div class="g2">
+      <div class="c">
+        <h3>Проф. IQ · Трафик и лидогенерация</h3>
+        <p>Настройка и ведение рекламных кампаний, масштабирование потока целевых заявок и оптимизация стоимости привлечения.</p>
+      </div>
+      <div class="c">
+        <h3>Project Lead · Проектная работа (2025 — н.в.)</h3>
+        <p>Запуск каналов рекламы (Директ, ВК, TG Ads), сборка лендингов, ботов, CRM-интеграций и аудит юнит-экономики.</p>
+      </div>
+      <div class="c">
+        <h3>Руководитель маркетинга · «Ваша Дача»</h3>
+        <p>Управление распределённой командой (трафик, контент, SEO, Авито), внедрение дашбордов и расчёт экономики.</p>
+      </div>
+      <div class="c">
+        <h3>Руководитель группы · Pro Expo</h3>
+        <p>Лидогенерация в B2B и мероприятиях, управление подрядчиками, перевыполнение плана в 4 раза и рост билетов в 16 раз.</p>
       </div>
     </div>
-    <img src="photo.jpg" alt="Даниил Володин" class="photo">
+
+    <h2>Услуги и стек</h2>
+    <div class="g3">
+      <div class="c">
+        <h3>Трафик и CRM</h3>
+        <p>Яндекс Директ, ВК, Telegram Ads с фокусом на CPL и ROMI. Цепочки прогрева в email, SMS и мессенджерах.</p>
+      </div>
+      <div class="c">
+        <h3>Сайты, боты и аналитика</h3>
+        <p>Посадочные на Tilda/HTML, Telegram-боты с выдачей лид-магнитов, сквозная аналитика в Метрике и CRM.</p>
+      </div>
+      <div class="c">
+        <h3>Работа с ИИ</h3>
+        <p>ChatGPT, Claude и MidJourney для генерации гипотез, креативов и формул дашбордов — ускоряю запуск на 30–40%.</p>
+      </div>
+    </div>
+
+    <div class="c" style="margin-top:12px">
+      <p><b>Образование:</b> НИУ ВШЭ («Менеджмент»), курсы «Директор по маркетингу» (Skillbox) и «Трафик-менеджер» (Д. Румянцев). <b>Локация:</b> Пермь / Удалённо.</p>
+      <div style="margin-top:8px">
+        <span class="tag">Яндекс.Директ</span><span class="tag">ВК Реклама</span><span class="tag">Telegram Ads</span>
+        <span class="tag">Юнит-экономика</span><span class="tag">Bitrix / amoCRM</span><span class="tag">Сквозная аналитика</span>
+        <span class="tag">Telegram-боты</span><span class="tag">Tilda / HTML</span>
+      </div>
+    </div>
+
+    <h2>Как строится работа</h2>
+    <div class="g4">
+      <div class="c"><h3>1. Аудит</h3><p>Анализ каналов, воронки, CRM и поиск утечек бюджета.</p></div>
+      <div class="c"><h3>2. План</h3><p>Формирование гипотез, медиаплана и прогнозных KPI.</p></div>
+      <div class="c"><h3>3. Запуск</h3><p>Настройка рекламы, аналитики, ботов и еженедельные отчёты.</p></div>
+      <div class="c"><h3>4. Рост</h3><p>Отключение слабых связок и масштабирование прибыльных.</p></div>
+    </div>
+
+    <form id="f">
+      <h3>Оставить заявку</h3>
+      <input id="n" placeholder="Имя" required>
+      <input id="c" placeholder="Telegram или телефон" required>
+      <input id="m" placeholder="Задача / комментарий">
+      <button type="submit">Отправить заявку</button>
+    </form>
   </div>
 
-  <div class="grid-4">
-    <div class="stat"><b>×16</b><span>рост продаж билетов на выставку при том же бюджете</span></div>
-    <div class="stat"><b>×5</b><span>снижение цены лида в сложном B2B-сегменте</span></div>
-    <div class="stat"><b>140 ₽</b><span>вместо 400 ₽ за посетителя промвыставки</span></div>
-    <div class="stat"><b>220 ₽</b><span>стоимость целевого лида в B2B IT SaaS</span></div>
-  </div>
-
-  <h2>Формат работы: короткие спринты на результат</h2>
-  <div class="grid-3">
-    <div class="card">
-      <div>
-        <h3>Чистка сливов Яндекс Директ</h3>
-        <p>Аудит семантики и площадок РСЯ, отключение мусорного трафика, пересборка ставок и таблица РнП.</p>
-      </div>
-      <div class="price">3 дня · 15 000 – 25 000 ₽</div>
-    </div>
-    <div class="card">
-      <div>
-        <h3>Автоворонка и рассылки</h3>
-        <p>Сборка воронки в Telegram, WhatsApp или GetCourse с прогревом, сегментацией и передачей в CRM.</p>
-      </div>
-      <div class="price">4–5 дней · 25 000 – 40 000 ₽</div>
-    </div>
-    <div class="card">
-      <div>
-        <h3>Аналитика, Tilda и Python-боты</h3>
-        <p>Настройка Метрики и сквозной аналитики, посадочная под трафик, парсеры лидов и Telegram-боты.</p>
-      </div>
-      <div class="price">3–5 дней · 15 000 – 35 000 ₽</div>
-    </div>
-  </div>
-
-  <div class="cta-box">
-    <div>
-      <h3 style="margin-bottom:6px;">Экспресс-аудит вашей воронки в переписке</h3>
-      <p style="color:var(--muted); font-size:14px;">Пришлите ссылку на сайт или рекламный кабинет в Telegram — за 24 часа разберу точки потери бюджета текстом со скриншотами. Без созвонов, работаю как самозанятый.</p>
-    </div>
-    <a href="https://t.me" class="btn btn-main" style="white-space:nowrap;" target="_blank">Написать в Telegram</a>
-  </div>
-</div>
+  <script>
+    const u = ['https:/', '://google.com', 'macros', 's', 'AKfycbzHErS7msIOGKnlhwLJcUsPctbctGTWJw3Ol8NGQeALQoUtjcASWjC7nOqEJGN71Dja', 'exec'].join('/');
+    document.querySelectorAll('a.bm').forEach(a => a.href = ['https:/', 't.me', 'Danil1_38'].join('/'));
+    document.getElementById('f').onsubmit = async e => {
+      e.preventDefault();
+      const b = e.target.querySelector('button');
+      b.textContent = 'Отправка...';
+      await fetch(u, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ name: n.value, contact: c.value, comment: m.value }) });
+      b.textContent = 'Заявка отправлена';
+      e.target.reset();
+    };
+  </script>
 </body>
-  <form id="f" style="max-width:840px;margin:20px auto;display:grid;gap:10px;background:#131720;padding:20px;border-radius:12px">
-  <input id="n" placeholder="Имя" required style="padding:10px;border-radius:8px;border:1px solid #232936;background:#0b0d12;color:#fff">
-  <input id="c" placeholder="Telegram или телефон" required style="padding:10px;border-radius:8px;border:1px solid #232936;background:#0b0d12;color:#fff">
-  <input id="m" placeholder="Задача / комментарий" style="padding:10px;border-radius:8px;border:1px solid #232936;background:#0b0d12;color:#fff">
-  <button type="submit" style="padding:12px;border-radius:8px;border:0;background:#3b82f6;color:#fff;font-weight:600;cursor:pointer">Отправить заявку</button>
-</form>
-<script>
-const u = ['https:/', '://google.com', 'macros', 's', 'AKfycbzHErS7msIOGKnlhwLJcUsPctbctGTWJw3Ol8NGQeALQoUtjcASWjC7nOqEJGN71Dja', 'exec'].join('/');
-document.querySelectorAll('a[href*="ТВОЙ_НИК_ТГ"]').forEach(a => a.href = ['https:/', 't.me', 'Danil1_38'].join('/'));
-document.getElementById('f').onsubmit = async (e) => { e.preventDefault(); const b = e.target.querySelector('button'); b.textContent = 'Отправка...';
-  await fetch(u, {method:'POST', mode:'no-cors', body:JSON.stringify({name:n.value, contact:c.value, comment:m.value})});
-  b.textContent = 'Заявка отправлена'; e.target.reset(); };
-</script>
 </html>
