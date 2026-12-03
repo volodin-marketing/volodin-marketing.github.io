@@ -7,30 +7,67 @@
   <style>
     :root { --bg: #0b0d12; --card: #131720; --b: #232936; --t: #f1f5f9; --m: #94a3b8; --a: #3b82f6; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--t); font-family: system-ui, sans-serif; line-height: 1.5; }
     .w { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
     .hero { display: grid; grid-template-columns: 1fr 150px; gap: 24px; align-items: center; background: var(--card); border: 1px solid var(--b); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
-    .photo { width: 150px; height: 150px; border-radius: 14px; object-fit: cover; border: 2px solid var(--b); }
+    .photo { width: 150px; height: 150px; border-radius: 14px; object-fit: cover; border: 2px solid var(--b); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
     h1 { font-size: 25px; line-height: 1.25; margin: 8px 0; }
     h2 { font-size: 19px; margin: 28px 0 12px; }
     .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .c { background: var(--card); border: 1px solid var(--b); border-radius: 12px; padding: 16px; }
+    
+    /* Улучшенные карточки с hover-эффектом */
+    .c { background: var(--card); border: 1px solid var(--b); border-radius: 12px; padding: 16px; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    .c:hover { transform: translateY(-2px); border-color: var(--a); box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+    
     .c h3 { font-size: 15px; margin-bottom: 6px; }
     .c p, .c li { font-size: 13px; color: var(--m); }
     .c ul { padding-left: 16px; margin-top: 6px; }
     .c li { margin-bottom: 4px; }
+    
+    /* Акцентная полоса для блока опыта */
+    .g2 .c { border-left: 3px solid var(--a); }
+    
     .full { grid-column: 1 / -1; }
     .stat b { display: block; font-size: 21px; color: #60a5fa; }
-    .btn { display: inline-block; padding: 10px 16px; border-radius: 9px; font-size: 14px; font-weight: 600; text-decoration: none; margin-right: 8px; margin-top: 14px; }
+    
+    /* Кнопки */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 9px; font-size: 14px; font-weight: 600; text-decoration: none; margin-right: 8px; margin-top: 14px; transition: all 0.2s ease; }
     .bm { background: var(--a); color: #fff; }
+    .bm:hover { background: #2563eb; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
     .bs { background: #1e2433; color: var(--t); border: 1px solid var(--b); }
-    .tag { display: inline-block; background: #1e2433; border: 1px solid var(--b); padding: 4px 10px; border-radius: 16px; font-size: 12px; margin: 3px; }
-    form { margin-top: 28px; display: grid; gap: 10px; background: var(--card); padding: 20px; border: 1px solid var(--b); border-radius: 12px; }
-    input, button { padding: 11px; border-radius: 8px; border: 1px solid var(--b); background: var(--bg); color: var(--t); font-size: 14px; }
-    button { background: var(--a); border: 0; font-weight: 600; cursor: pointer; }
-    @media (max-width: 700px) { .hero, .g4, .g3, .g2 { grid-template-columns: 1fr; } .photo { width: 110px; height: 110px; order: -1; } }
+    .bs:hover { background: #2a3446; transform: translateY(-1px); }
+    
+    .tag { display: inline-block; background: #1e2433; border: 1px solid var(--b); padding: 4px 10px; border-radius: 16px; font-size: 12px; margin: 3px; transition: border-color 0.2s; }
+    .tag:hover { border-color: var(--a); }
+    
+    /* Форма */
+    form { margin-top: 28px; display: grid; gap: 10px; background: var(--card); padding: 20px; border: 1px solid var(--b); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    input, button { padding: 12px; border-radius: 8px; border: 1px solid var(--b); background: var(--bg); color: var(--t); font-size: 14px; transition: all 0.2s ease; }
+    input:focus { outline: none; border-color: var(--a); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+    button { background: var(--a); border: 0; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    button:hover { background: #2563eb; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+    
+    /* Мобильная кнопка (Sticky CTA) */
+    .mobile-cta { display: none; }
+
+    @media (max-width: 700px) { 
+      .hero, .g4, .g3, .g2 { grid-template-columns: 1fr; } 
+      .photo { width: 110px; height: 110px; order: -1; margin: 0 auto; } 
+      .hero { text-align: center; }
+      .hero .btn { margin: 10px 4px 0; }
+      
+      /* Показываем кнопку на мобильных */
+      .mobile-cta { 
+        display: flex; position: fixed; bottom: 16px; left: 16px; right: 16px; 
+        z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.6); margin: 0; 
+        padding: 14px; font-size: 15px;
+      }
+      /* Отступ снизу, чтобы кнопка не перекрывала контент */
+      body { padding-bottom: 80px; }
+    }
   </style>
 </head>
 <body>
@@ -40,7 +77,11 @@
         <span style="color:#60a5fa;font-size:13px;font-weight:600">Даниил Володин · Performance-маркетолог / Трафик-менеджер</span>
         <h1>Снижаю стоимость лида в 2–5 раз для B2B, SaaS и Event</h1>
         <p style="color:var(--m);font-size:14px">Строю системы лидогенерации, которые приносят прибыль, а не просто клики. Работаю руками: от настройки рекламы до сборки сайтов и ботов.</p>
-        <a href="#" class="btn bm">Обсудить задачу в Telegram</a>
+        
+        <a href="#" class="btn bm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Обсудить задачу в Telegram
+        </a>
         <a href="#f" class="btn bs">Оставить заявку</a>
       </div>
       <img src="photo.jpg" alt="Даниил Володин" class="photo">
@@ -56,32 +97,6 @@
 
     <h2>Опыт работы</h2>
     <div class="g2">
-      <div class="c full">
-        <h3>Prof IT · Performance-маркетинг и лидогенерация</h3>
-        <div class="g2" style="margin-top:8px">
-          <div>
-            <p><b style="color:var(--t)">Обязанности:</b></p>
-            <ul>
-              <li>Настройка таргетированной рекламы в ВК, Facebook и Instagram;</li>
-              <li>Сбор дашбордов отдела маркетинга, аналитика и постановка гипотез;</li>
-              <li>Запуск автообзвонов и мессенджер-рассылок;</li>
-              <li>Размещения в группах ВК и Telegram-каналах, интеграции с блогерами;</li>
-              <li>Составление контент-плана для групп и написание постов.</li>
-            </ul>
-          </div>
-          <div>
-            <p><b style="color:var(--t)">Достижения:</b></p>
-            <ul>
-              <li>Лиды на вакансию продажников по 30 ₽; выход на стажировку за 980 ₽ при целевой цене 5 000 ₽;</li>
-              <li>Лиды в B2B IT SaaS по 220 ₽ (несколько сотен) + несколько сотен бесплатных лидов через автоматические рассылки;</li>
-              <li>Сбор парсером холодных баз для автообзвона и получения лидов по 30 ₽;</li>
-              <li>30 лидов по 66 ₽ в среднем через интеграцию у блогера;</li>
-              <li>Внедрение на сайт онлайн-чата, реферальной системы и распознавания казахского языка для роста конверсии.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
       <div class="c">
         <h3>Project Lead · Проектная работа (2025 — н.в.)</h3>
         <p>Запуск каналов рекламы (Директ, ВК, TG Ads), сборка лендингов, ботов, CRM-интеграций и аудит юнит-экономики.</p>
@@ -90,9 +105,13 @@
         <h3>Руководитель маркетинга · «Ваша Дача»</h3>
         <p>Управление распределённой командой (трафик, контент, SEO, Авито), внедрение дашбордов и расчёт экономики.</p>
       </div>
-      <div class="c full">
+      <div class="c">
         <h3>Руководитель группы · Pro Expo</h3>
         <p>Лидогенерация в B2B и мероприятиях, управление подрядчиками, перевыполнение плана в 4 раза и рост билетов в 16 раз.</p>
+      </div>
+      <div class="c">
+        <h3>Performance-маркетинг · Prof IT</h3>
+        <p>Настройка таргета (ВК, FB, IG), автообзвоны, рассылки, интеграции с блогерами. Снизил стоимость лидов на вакансию до 30 ₽, B2B SaaS — до 220 ₽. Внедрил онлайн-чат и реферальную систему.</p>
       </div>
     </div>
 
@@ -134,20 +153,44 @@
       <input id="n" placeholder="Имя" required>
       <input id="c" placeholder="Telegram или телефон" required>
       <input id="m" placeholder="Задача / комментарий">
-      <button type="submit">Отправить заявку</button>
+      <button type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        Отправить заявку
+      </button>
     </form>
   </div>
 
+  <!-- Мобильная кнопка CTA (появляется только на телефонах) -->
+  <a href="#" class="btn bm mobile-cta">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    Обсудить задачу в Telegram
+  </a>
+
   <script>
     const u = ['https:/', '://google.com', 'macros', 's', 'AKfycbzHErS7msIOGKnlhwLJcUsPctbctGTWJw3Ol8NGQeALQoUtjcASWjC7nOqEJGN71Dja', 'exec'].join('/');
+    
+    // Привязка ссылки ко ВСЕМ кнопкам с классом .bm (включая мобильную)
     document.querySelectorAll('a.bm').forEach(a => a.href = ['https:/', 't.me', 'Danil1_38'].join('/'));
+    
     document.getElementById('f').onsubmit = async e => {
       e.preventDefault();
       const b = e.target.querySelector('button');
+      const originalText = b.innerHTML;
       b.textContent = 'Отправка...';
+      b.style.opacity = '0.7';
+      
       await fetch(u, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ name: n.value, contact: c.value, comment: m.value }) });
+      
       b.textContent = 'Заявка отправлена';
+      b.style.background = '#10b981'; // Зеленый цвет успеха
       e.target.reset();
+      
+      // Возврат кнопки в исходное состояние через 3 секунды
+      setTimeout(() => {
+        b.innerHTML = originalText;
+        b.style.background = '';
+        b.style.opacity = '1';
+      }, 3000);
     };
   </script>
 </body>
