@@ -90,4 +90,17 @@
   </div>
 </div>
 </body>
+  <form id="f" style="max-width:840px;margin:20px auto;display:grid;gap:10px;background:#131720;padding:20px;border-radius:12px">
+  <input id="n" placeholder="Имя" required style="padding:10px;border-radius:8px;border:1px solid #232936;background:#0b0d12;color:#fff">
+  <input id="c" placeholder="Telegram или телефон" required style="padding:10px;border-radius:8px;border:1px solid #232936;background:#0b0d12;color:#fff">
+  <input id="m" placeholder="Задача / комментарий" style="padding:10px;border-radius:8px;border:1px solid #232936;background:#0b0d12;color:#fff">
+  <button type="submit" style="padding:12px;border-radius:8px;border:0;background:#3b82f6;color:#fff;font-weight:600;cursor:pointer">Отправить заявку</button>
+</form>
+<script>
+const u = ['https:/', '://google.com', 'macros', 's', 'AKfycbzHErS7msIOGKnlhwLJcUsPctbctGTWJw3Ol8NGQeALQoUtjcASWjC7nOqEJGN71Dja', 'exec'].join('/');
+document.querySelectorAll('a[href*="ТВОЙ_НИК_ТГ"]').forEach(a => a.href = ['https:/', 't.me', 'Danil1_38'].join('/'));
+document.getElementById('f').onsubmit = async (e) => { e.preventDefault(); const b = e.target.querySelector('button'); b.textContent = 'Отправка...';
+  await fetch(u, {method:'POST', mode:'no-cors', body:JSON.stringify({name:n.value, contact:c.value, comment:m.value})});
+  b.textContent = 'Заявка отправлена'; e.target.reset(); };
+</script>
 </html>
